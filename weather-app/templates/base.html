@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Thời tiết & Trợ lý AI{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block head_extra %}{% endblock %}
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="brand-mark">⛆</span>
+    <span class="brand-text">Trạm Quan Sát Thời Tiết</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/' else '' }}">Bản đồ thời tiết</a>
+    <a href="{{ url_for('chat_page') }}" class="{{ 'active' if request.path == '/chat' else '' }}">Trợ lý AI</a>
+  </nav>
+</header>
+
+<main class="page-content">
+  {% block content %}{% endblock %}
+</main>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Trợ lý AI thời tiết{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+  <section class="chat-window">
+    <div class="chat-intro">
+      <h2>Trợ lý AI thời tiết & ngập lụt</h2>
+      <p>Hỏi về thời tiết, mưa, lũ lụt… AI sẽ trả lời bằng tiếng Việt.</p>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+      <div class="msg msg-bot">
+        Xin chào! Tôi có thể giúp bạn giải đáp các câu hỏi liên quan tới thời tiết và ngập lụt. Bạn muốn hỏi gì?
+      </div>
+    </div>
+
+    <form id="chatForm" class="chat-input-row">
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Nhập câu hỏi của bạn…"
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Gửi</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

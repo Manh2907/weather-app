@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Bản đồ thời tiết{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<div class="map-layout">
+  <section class="map-pane">
+    <div id="map"></div>
+    <div class="map-status" id="mapStatus">Đang xác định vị trí của bạn…</div>
+  </section>
+
+  <aside class="weather-sidebar">
+    <h2>Thời tiết quanh bạn</h2>
+    <p class="sidebar-hint">Chỉ hiển thị dữ liệu thời tiết. Bản đồ này không hiển thị dữ liệu mực nước.</p>
+    <div id="weatherList" class="weather-list">
+      <div class="weather-card skeleton"></div>
+      <div class="weather-card skeleton"></div>
+      <div class="weather-card skeleton"></div>
+    </div>
+  </aside>
+</div>
+
+<input type="hidden" id="defaultLat" value="{{ default_lat }}">
+<input type="hidden" id="defaultLon" value="{{ default_lon }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

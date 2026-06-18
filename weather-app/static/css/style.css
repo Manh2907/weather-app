@@ -1,0 +1,287 @@
+/* =========================================================
+   Design tokens
+   ========================================================= */
+:root {
+  --color-bg: #EEF3F7;
+  --color-surface: #FFFFFF;
+  --color-navy: #0B3D62;
+  --color-navy-dark: #082A45;
+  --color-sky: #2E9CCA;
+  --color-sky-light: #DCEEF7;
+  --color-text: #1B2733;
+  --color-text-muted: #5C6B7A;
+  --color-border: #DCE4EA;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 4px 16px rgba(11, 61, 98, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+/* =========================================================
+   Top bar
+   ========================================================= */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--color-navy), var(--color-navy-dark));
+  color: #fff;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.brand-mark { font-size: 1.3rem; }
+
+.topbar-nav a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.topbar-nav a:hover { color: #fff; }
+.topbar-nav a.active {
+  color: #fff;
+  border-bottom-color: var(--color-sky);
+}
+
+/* =========================================================
+   Page content
+   ========================================================= */
+.page-content {
+  padding: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   Map page
+   ========================================================= */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.map-pane {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+#map {
+  height: 640px;
+  width: 100%;
+}
+
+.map-status {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(11, 61, 98, 0.88);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  z-index: 500;
+}
+
+.weather-sidebar {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 18px;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.weather-sidebar h2 {
+  font-size: 1.05rem;
+  color: var(--color-navy);
+}
+
+.sidebar-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 6px 0 16px;
+}
+
+.weather-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weather-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: #FAFCFE;
+}
+
+.weather-card.skeleton {
+  height: 64px;
+  background: linear-gradient(90deg, #F1F5F8 25%, #E6EEF3 37%, #F1F5F8 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.weather-card .label {
+  font-weight: 600;
+  color: var(--color-navy);
+  font-size: 0.88rem;
+}
+
+.weather-card .desc {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.weather-card .metrics {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+/* Leaflet popup tweak */
+.leaflet-popup-content { font-family: var(--font-body); font-size: 0.85rem; }
+
+/* =========================================================
+   Chat page
+   ========================================================= */
+.chat-layout {
+  display: flex;
+  justify-content: center;
+}
+
+.chat-window {
+  width: 100%;
+  max-width: 760px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  overflow: hidden;
+}
+
+.chat-intro {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chat-intro h2 { font-size: 1.1rem; color: var(--color-navy); }
+.chat-intro p { margin: 4px 0 0; font-size: 0.85rem; color: var(--color-text-muted); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.msg-bot {
+  align-self: flex-start;
+  background: var(--color-sky-light);
+  color: var(--color-text);
+}
+
+.msg-user {
+  align-self: flex-end;
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.msg-loading { opacity: 0.6; font-style: italic; }
+
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--color-border);
+}
+
+.chat-input-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.chat-input-row input:focus { border-color: var(--color-sky); }
+
+.chat-input-row button {
+  background: var(--color-navy);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.chat-input-row button:hover { background: var(--color-navy-dark); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 880px) {
+  .map-layout { grid-template-columns: 1fr; }
+  #map { height: 420px; }
+  .weather-sidebar { max-height: none; }
+}
